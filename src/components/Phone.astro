@@ -1,0 +1,22 @@
+---
+/** A phone around drawn app content. The content is decoration: `label` says what it shows. */
+interface Props {
+  label: string;
+  caption: string;
+}
+const { label, caption } = Astro.props;
+---
+
+<figure>
+  <div class="phone" role="img" aria-label={label}>
+    <div class="screen" aria-hidden="true" lang="vi"><slot /></div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure { margin: 0; width: 100%; display: grid; justify-items: center; gap: 16px; }
+  figcaption { font-size: 13px; color: var(--on-panel); }
+  .phone { width: min(290px, 100%); padding: 9px; border-radius: 42px; background: #22211f; box-shadow: 0 24px 48px -20px rgb(60 25 10 / .55); }
+  .screen { border-radius: 34px; overflow: hidden; font-size: 13px; line-height: 1.35; }
+</style>

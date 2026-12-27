@@ -1,6 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { hostedApk } from '../lib/apk';
 import { latestRelease } from '../lib/release';
+import LearnPhone from './LearnPhone.astro';
 import VozPhone from './VozPhone.astro';
 
 interface Props {
@@ -9,15 +11,20 @@ interface Props {
 const { product } = Astro.props;
 const { name, tagline, repo, asset, platform, comingSoon, requires, features, note } = product.data;
 const { Content } = await render(product);
-const release = await latestRelease(repo, asset, process.env.GITHUB_TOKEN);
-const repoUrl = `https://github.com/${repo}`;
+const releases = repo && `https://github.com/${repo}/releases`;
+const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
+const apk = repo ? null : hostedApk(product.id);
+const href = apk ? `/downloads/${apk.file}` : (release?.url ?? `${releases}/latest`);
+const about = apk
+  ? `Version ${apk.versionName}, ${(apk.size / 1e6).toFixed(1)} MB. `
+  : release && `Version ${release.version}, ${release.date}, ${release.size}. `;
 
 /** Artwork per product id. Products without an entry use the full width for text. */
-const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone };
+const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone, anylearning: LearnPhone };
 const Art = art[product.id];
 ---
 
-<article class:list={['product', { plain: !Art }]} id={product.id} data-repo={repo} data-asset={asset}>
+<article class:list={['product', { plain: !Art }]} id={product.id} data-repo={repo} data-asset={repo && asset}>
   {Art && <div class="art"><Art /></div>}
   <div class="info">
     <h3>{name}</h3>
@@ -28,11 +35,11 @@ const Art = art[product.id];
     </ul>
     <div class="body"><Content /></div>
     <div class="actions">
-      <a class="btn primary" data-download href={release?.url ?? `${repoUrl}/releases/latest`}>Download for {platform}</a>
-      <a class="btn" href={`${repoUrl}/releases`}>All releases</a>
+      <a class="btn primary" data-download href={href}>Download for {platform}</a>
+      {releases && <a class="btn" href={releases}>All releases</a>}
     </div>
     <p class="meta">
-      <span data-release hidden={!release}>{release && `Version ${release.version}, ${release.date}, ${release.size}. `}</span>Requires {requires}.
+      <span data-release hidden={!about}>{about}</span>Requires {requires}.
     </p>
     <dl>
       {features.map((f) => (

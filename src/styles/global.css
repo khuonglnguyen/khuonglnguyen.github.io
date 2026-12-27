@@ -53,7 +53,7 @@ nav { display: flex; gap: 24px; font-size: 16px; }
 .apps { padding-block: clamp(56px, 8vw, 104px); }
 .product { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); margin-top: clamp(28px, 4vw, 48px); }
 .product.plain { grid-template-columns: 1fr; }
-.product + .product { border-top: 1px solid var(--line); padding-top: clamp(40px, 6vw, 72px); }
+.product ~ .product { border-top: 1px solid var(--line); padding-top: clamp(40px, 6vw, 72px); }
 .art { background: var(--panel); border-radius: 24px; padding: 40px 20px 20px; display: grid; place-items: center; }
 .info { align-self: center; }
 .info h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
