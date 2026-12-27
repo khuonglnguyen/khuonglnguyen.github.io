@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Product from '../../components/Product.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({ params: { app: product.id }, props: { product } }));
+}
+const { product } = Astro.props;
+const { name, tagline, platform } = product.data;
+---
+
+<Base title={`${name} for ${platform}, free app by Khuong L. Nguyen`} description={tagline}>
+  <Header />
+  <main id="main" class="app-page wrap">
+    <a class="back" href="/#apps">← All apps</a>
+    <Product product={product} />
+  </main>
+  <Footer />
+</Base>

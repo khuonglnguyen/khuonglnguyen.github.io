@@ -1,6 +1,7 @@
 ---
 name: AnyLearning
 tagline: Short courses that stay in your head.
+icon: ./anylearning.svg
 hosted: true
 platform: Android
 requires: Android 15 or later

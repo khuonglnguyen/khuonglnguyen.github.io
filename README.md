@@ -10,7 +10,7 @@ npm run build     # static output in dist/
 
 ## Add a product
 
-Create `src/content/products/<id>.md`, using `voz-reader.md` as the example. The version, date, size and download link come from the latest release of the GitHub repo named in `repo`. `platform` is what the download runs on, and `comingSoon` lists platforms that are planned. Release details are read at build time and refreshed in the visitor's browser, so a new app release needs no change here.
+Create `src/content/products/<id>.md`, using `voz-reader.md` as the example, and put its square icon next to it (`icon: ./<id>.svg`). The home page lists the icon and name; everything else is on the app's own page, `/apps/<id>/`. The version, date, size and download link come from the latest release of the GitHub repo named in `repo`. `platform` is what the download runs on, and `comingSoon` lists platforms that are planned. Release details are read at build time and refreshed in the visitor's browser, so a new app release needs no change here.
 
 For an app whose repo is private, write `hosted: true` instead of `repo` and put its APK in `public/downloads/` as `<id>-1.2.3.apk`.
 

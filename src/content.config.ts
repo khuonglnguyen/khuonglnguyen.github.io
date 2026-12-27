@@ -4,9 +4,11 @@ import { z } from 'astro/zod';
 
 const products = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     tagline: z.string(),
+    /** Square app icon without rounded corners; the page rounds them. */
+    icon: image(),
     /** GitHub repo as "owner/name". Version and download link come from its latest release. */
     repo: z.string().optional(),
     /** The download is `public/downloads/<id>-<version>.apk` in this repo, for apps whose own repo is private. */

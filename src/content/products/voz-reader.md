@@ -1,6 +1,7 @@
 ---
 name: Voz Reader
 tagline: A calmer way to read voz.vn on Android.
+icon: ./voz-reader.svg
 repo: khuonglnguyen/voz-android
 platform: Android
 comingSoon: [iOS]

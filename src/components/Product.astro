@@ -9,7 +9,7 @@ interface Props {
   product: CollectionEntry<'products'>;
 }
 const { product } = Astro.props;
-const { name, tagline, repo, asset, platform, comingSoon, requires, features, note } = product.data;
+const { name, tagline, icon, repo, asset, platform, comingSoon, requires, features, note } = product.data;
 const { Content } = await render(product);
 const releases = repo && `https://github.com/${repo}/releases`;
 const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
@@ -24,11 +24,16 @@ const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone, anylearni
 const Art = art[product.id];
 ---
 
-<article class:list={['product', { plain: !Art }]} id={product.id} data-repo={repo} data-asset={repo && asset}>
+<article class:list={['product', { plain: !Art }]} data-repo={repo} data-asset={repo && asset}>
   {Art && <div class="art"><Art /></div>}
   <div class="info">
-    <h3>{name}</h3>
-    <p class="tagline">{tagline}</p>
+    <div class="title">
+      <img class="app-icon" src={icon.src} alt="" width="88" height="88" />
+      <div>
+        <h1>{name}</h1>
+        <p class="tagline">{tagline}</p>
+      </div>
+    </div>
     <ul class="platforms" aria-label="Platforms">
       <li class="ready">{platform} app</li>
       {comingSoon.map((p) => <li>{p} coming soon</li>)}
