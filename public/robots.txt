@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khuonglnguyen.github.io/sitemap-index.xml

@@ -1,0 +1,63 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { latestRelease } from '../lib/release';
+import VozPhone from './VozPhone.astro';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+const { product } = Astro.props;
+const { name, tagline, repo, asset, platform, comingSoon, requires, features, note } = product.data;
+const { Content } = await render(product);
+const release = await latestRelease(repo, asset, process.env.GITHUB_TOKEN);
+const repoUrl = `https://github.com/${repo}`;
+
+/** Artwork per product id. Products without an entry use the full width for text. */
+const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone };
+const Art = art[product.id];
+---
+
+<article class:list={['product', { plain: !Art }]} id={product.id} data-repo={repo} data-asset={asset}>
+  {Art && <div class="art"><Art /></div>}
+  <div class="info">
+    <h3>{name}</h3>
+    <p class="tagline">{tagline}</p>
+    <ul class="platforms" aria-label="Platforms">
+      <li class="ready">{platform} app</li>
+      {comingSoon.map((p) => <li>{p} coming soon</li>)}
+    </ul>
+    <div class="body"><Content /></div>
+    <div class="actions">
+      <a class="btn primary" data-download href={release?.url ?? `${repoUrl}/releases/latest`}>Download for {platform}</a>
+      <a class="btn" href={`${repoUrl}/releases`}>All releases</a>
+    </div>
+    <p class="meta">
+      <span data-release hidden={!release}>{release && `Version ${release.version}, ${release.date}, ${release.size}. `}</span>Requires {requires}.
+    </p>
+    <dl>
+      {features.map((f) => (
+        <div>
+          <dt>{f.title}</dt>
+          <dd>{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+    {note && <p class="note">{note}</p>}
+  </div>
+</article>
+
+<script>
+  // The page is static, so ask GitHub for any release published since the last build.
+  // On failure the link and version from build time stay as they are.
+  import { latestRelease } from '../lib/release';
+
+  for (const el of document.querySelectorAll<HTMLElement>('.product[data-repo]')) {
+    latestRelease(el.dataset.repo!, el.dataset.asset!).then((r) => {
+      if (!r) return;
+      el.querySelector<HTMLAnchorElement>('[data-download]')!.href = r.url;
+      const line = el.querySelector<HTMLElement>('[data-release]')!;
+      line.textContent = `Version ${r.version}, ${r.date}, ${r.size}. `;
+      line.hidden = false;
+    });
+  }
+</script>

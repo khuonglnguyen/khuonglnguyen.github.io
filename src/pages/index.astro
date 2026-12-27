@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import River from '../components/River.astro';
+import Product from '../components/Product.astro';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const linkedin = 'https://www.linkedin.com/in/khuong-l-nguyen/';
+const github = 'https://github.com/khuonglnguyen';
+---
+
+<Base
+  title="Khuong L. Nguyen, Senior Fullstack Engineer"
+  description="Senior Fullstack Engineer with 4+ years building scalable web and mobile products, using AI as a daily co-pilot. Home of my free apps, including Voz Reader for Android."
+>
+  <header class="top wrap">
+    <a class="name" href="/">Khuong L. Nguyen</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#apps">Free apps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <h1>I build web and mobile products that scale.</h1>
+        <p class="lead">
+          I'm Khuong, a Senior Fullstack Engineer with 4+ years of experience, based in Can Tho, Vietnam. I turn
+          complex requirements into clean, user-friendly systems.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#apps">See my free apps</a>
+          <a class="btn" href={linkedin}>LinkedIn</a>
+        </div>
+      </div>
+      <div class="picture"><River /></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2>AI is my daily co-pilot. Quality is still my job.</h2>
+        <div class="cols">
+          <div>
+            <h3>Shipping faster</h3>
+            <p>
+              I use AI for prompt engineering, assisted development, testing, debugging, documentation and workflow
+              automation, so I ship faster without compromising quality.
+            </p>
+          </div>
+          <div>
+            <h3>Leading the work</h3>
+            <p>
+              I'm comfortable leading initiatives and mentoring teammates, and I bring an AI-first mindset to the teams
+              I work with.
+            </p>
+          </div>
+          <div>
+            <h3>Always shipping</h3>
+            <p>Curious and collaborative by nature. Some of what I ship is free for anyone to use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="apps wrap" id="apps">
+      <h2>Free apps</h2>
+      {products.map((product) => <Product product={product} />)}
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Let's talk.</h2>
+      <p>LinkedIn is the best place to reach me. My code lives on GitHub.</p>
+      <div class="actions">
+        <a class="btn light" href={linkedin}>Message me on LinkedIn</a>
+        <a class="btn ghost" href={github}>GitHub</a>
+      </div>
+      <p class="copy">© {new Date().getFullYear()} Khuong L. Nguyen</p>
+    </div>
+  </footer>
+</Base>
