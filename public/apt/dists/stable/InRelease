@@ -5,17 +5,17 @@ Acquire-By-Hash: yes
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Mon, 28 Dec 2026 08:41:41 +0000
+Date: Mon, 28 Dec 2026 08:51:52 +0000
 Label: khuonglnguyen.github.io
 Origin: khuonglnguyen.github.io
 Suite: stable
 SHA256:
- 2ac08ef89a2b2c681bc49d88004705491ba48cce0c6439305da7af1f96009ae5              679 main/binary-amd64/Packages
- 2906df784edac9f95701738f801cb691e1e15e618cacadaa491fb5cbf4082449              505 main/binary-amd64/Packages.gz
+ 5f1e1a054d8622f175b4ccdecf0406a21c3b488041cab160fb1ad2294164ea21              679 main/binary-amd64/Packages
+ af588f0babeadebd765032900a3f201105317dfeae0c24ae04c025198233ea94              508 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ0jhGz480qMPfIF5pqmbWNLOgRKwUCazIgxQAKCRBqmbWNLOgR
-Kzl6AQCfJwJuHgK6YlT7AQFzgwX6Y3kJIQAT2IqwJx373Qcb2wD/bDapQje0yzn3
-P0bbaTCclsq2f6z/BKsNMXH4BCChzQo=
-=slri
+iHQEARYKAB0WIQQ0jhGz480qMPfIF5pqmbWNLOgRKwUCazIjKAAKCRBqmbWNLOgR
+K5pPAPiazq+/zGndQLl3IF7+QE0h8/heLCLkw7ebLUmdqLlTAPsEgPmgq1XvPWj+
+AYDV8Q2xmgwzX2/STrRv9mskN9UEDA==
+=CcSu
 -----END PGP SIGNATURE-----
