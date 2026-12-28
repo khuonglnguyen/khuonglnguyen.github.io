@@ -1,17 +1,17 @@
 Package: movie-torrent
 Architecture: amd64
-Version: 0.1.5-1
+Version: 0.1.5-2
 Priority: optional
 Section: net
 Maintainer: Movie Torrent
-Installed-Size: 34452
+Installed-Size: 34445
 Depends: libc6 (>= 2.39), xdg-utils
-Filename: pool/movie-torrent_0.1.5-1_amd64.deb
-Size: 9628496
-MD5sum: a12438d442993604213e00f492f341d8
-SHA1: 9136da68a33409ff3abc07e62e0d8e15711c735c
-SHA256: 463515edc2c1fc0634ff8c6fbb5971187da006c98a416ffadcfcda4a458be120
-SHA512: a665daa84cc601c39cd51961c1836bcfd440302f722ef0d0df5dfb92276a04af3e24ad2d0a0970d3799b4001e4c0f271b83a1f7b896f31fe3aa754503cd4aad3
+Filename: pool/movie-torrent_0.1.5-2_amd64.deb
+Size: 9636208
+MD5sum: b48da5192ec973e27019cda848356c3e
+SHA1: b095b52f8ce38051d63f6ec4b8f0f489b637ed0d
+SHA256: 500cc967206f8441a6856778af6617b48995da7bd69507c095d3376b382d8c92
+SHA512: ab00465177346834eeb7b254a049abb061897bda6446316e768b0cd9a9eba96d86e85b5521f6cccfccf4f4da32a528947cefefe9026a44e7a5fd2db137014bd1
 Description: Tìm và tải phim qua torrent
  Ứng dụng desktop tìm phim trên The Pirate Bay và tải torrent trực
  tiếp (librqbit).
