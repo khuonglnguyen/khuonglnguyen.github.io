@@ -77,6 +77,10 @@ nav { display: flex; gap: 24px; font-size: 16px; }
 dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin: 32px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
 dt { font-weight: 600; }
 dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.ubuntu { grid-column: 1 / -1; display: grid; gap: 14px; }
+.ubuntu h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
+.ubuntu p { color: var(--muted); }
+.ubuntu pre { margin: 0; padding: 16px 20px; border-radius: 12px; background: var(--soft); font: 14px/1.7 ui-monospace, 'Ubuntu Mono', Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .screens { grid-column: 1 / -1; display: grid; gap: clamp(32px, 5vw, 56px); }
 .screens figure { margin: 0; display: grid; gap: 14px; }
 .screens img { display: block; width: 100%; height: auto; }

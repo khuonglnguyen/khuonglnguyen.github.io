@@ -10,8 +10,8 @@ export async function getStaticPaths() {
   return products.map((product) => ({ params: { app: product.id }, props: { product } }));
 }
 const { product } = Astro.props;
-const { name, tagline, platform, also } = product.data;
-const platforms = also ? `${platform} and ${also.platform}` : platform;
+const { name, tagline, platform, apt } = product.data;
+const platforms = apt ? `${platform} and Ubuntu` : platform;
 ---
 
 <Base title={`${name} for ${platforms}, free app by Khuong L. Nguyen`} description={tagline}>

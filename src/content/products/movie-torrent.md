@@ -5,11 +5,9 @@ icon: ./movie-torrent.svg
 repo: khuonglnguyen/torrent-rust
 platform: Android
 requires: Android 8.0 or later on a 64-bit ARM phone
-also:
-  platform: Ubuntu
-  asset: .deb
+apt:
+  package: movie-torrent
   requires: Ubuntu 24.04 or later on a 64-bit PC
-  source: https://github.com/khuonglnguyen/torrent-rust#build-and-run-on-ubuntu
 order: 4
 features:
   - title: Search and download together

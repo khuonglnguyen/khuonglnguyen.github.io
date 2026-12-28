@@ -1,0 +1,11 @@
+Acquire-By-Hash: yes
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Mon, 28 Dec 2026 08:41:41 +0000
+Label: khuonglnguyen.github.io
+Origin: khuonglnguyen.github.io
+Suite: stable
+SHA256:
+ 2ac08ef89a2b2c681bc49d88004705491ba48cce0c6439305da7af1f96009ae5              679 main/binary-amd64/Packages
+ 2906df784edac9f95701738f801cb691e1e15e618cacadaa491fb5cbf4082449              505 main/binary-amd64/Packages.gz

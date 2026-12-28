@@ -11,17 +11,18 @@ interface Props {
   product: CollectionEntry<'products'>;
 }
 const { product } = Astro.props;
-const { name, tagline, icon, repo, asset, platform, comingSoon, requires, also, screens, features, note } = product.data;
+const { name, tagline, icon, repo, asset, platform, comingSoon, requires, apt: ubuntu, screens, features, note } = product.data;
 const { Content } = await render(product);
 const releases = repo && `https://github.com/${repo}/releases`;
-const [release, alsoRelease] = repo
-  ? await latestRelease(repo, also ? [asset, also.asset] : [asset], process.env.GITHUB_TOKEN)
-  : [];
+const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
 const apk = repo ? null : hostedApk(product.id);
 const href = apk ? `/downloads/${apk.file}` : (release?.url ?? `${releases}/latest`);
 const about = apk
   ? `Version ${apk.versionName}, ${(apk.size / 1e6).toFixed(1)} MB. `
   : release && `Version ${release.version}, ${release.date}, ${release.size}. `;
+
+const addRepository = `sudo wget -O /etc/apt/keyrings/khuonglnguyen.asc ${new URL('/apt/key.asc', Astro.site)}
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/khuonglnguyen.asc] ${new URL('/apt', Astro.site)} stable main" | sudo tee /etc/apt/sources.list.d/khuonglnguyen.list`;
 
 /** Artwork per product id. Products without an entry use the full width for text. */
 const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone, anylearning: LearnPhone, 'movie-torrent': TorrentPhone };
@@ -40,21 +41,17 @@ const Art = art[product.id];
     </div>
     <ul class="platforms" aria-label="Platforms">
       <li class="ready">{platform} app</li>
-      {also && <li class="ready">{also.platform} app</li>}
+      {ubuntu && <li class="ready">Ubuntu app</li>}
       {comingSoon.map((p) => <li>{p} coming soon</li>)}
     </ul>
     <div class="body"><Content /></div>
     <div class="actions">
       <a class="btn primary" data-download href={href}>Download for {platform}</a>
-      {also && (
-        <a class="btn" data-also={also.asset} data-label={`Download for ${also.platform}`} href={alsoRelease?.url ?? also.source}>
-          {alsoRelease ? `Download for ${also.platform}` : `Build for ${also.platform}`}
-        </a>
-      )}
+      {ubuntu && <a class="btn" href="#ubuntu">Install on Ubuntu</a>}
       {releases && <a class="btn" href={releases}>All releases</a>}
     </div>
     <p class="meta">
-      <span data-release hidden={!about}>{about}</span>Requires {requires}{also && `, or ${also.requires}`}.
+      <span data-release hidden={!about}>{about}</span>Requires {requires}{ubuntu && `, or ${ubuntu.requires}`}.
     </p>
     <dl>
       {features.map((f) => (
@@ -66,6 +63,15 @@ const Art = art[product.id];
     </dl>
     {note && <p class="note">{note}</p>}
   </div>
+  {ubuntu && (
+    <section class="ubuntu" id="ubuntu">
+      <h2>Install on Ubuntu</h2>
+      <p>Add this site's APT repository once:</p>
+      <pre><code>{addRepository}</code></pre>
+      <p>Then install the app. Later versions arrive with your normal system updates.</p>
+      <pre><code>{`sudo apt update\nsudo apt install ${ubuntu.package}`}</code></pre>
+    </section>
+  )}
   {screens.length > 0 && (
     <div class="screens">
       {screens.map((s) => (
@@ -84,12 +90,7 @@ const Art = art[product.id];
   import { latestRelease } from '../lib/release';
 
   for (const el of document.querySelectorAll<HTMLElement>('.product[data-repo]')) {
-    const also = el.querySelector<HTMLAnchorElement>('[data-also]');
-    latestRelease(el.dataset.repo!, [el.dataset.asset!, ...(also ? [also.dataset.also!] : [])]).then(([r, second]) => {
-      if (also && second) {
-        also.href = second.url;
-        also.textContent = also.dataset.label!;
-      }
+    latestRelease(el.dataset.repo!, el.dataset.asset!).then((r) => {
       if (!r) return;
       el.querySelector<HTMLAnchorElement>('[data-download]')!.href = r.url;
       const line = el.querySelector<HTMLElement>('[data-release]')!;

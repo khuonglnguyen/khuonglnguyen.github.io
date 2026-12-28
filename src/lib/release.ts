@@ -23,11 +23,8 @@ export function parseRelease(data: any, repo: string, ext: string): Release | nu
   };
 }
 
-/**
- * The latest release's asset for each extension, in the same order; null for each one it lacks.
- * Never throws: callers fall back to the releases page when GitHub cannot be reached.
- */
-export async function latestRelease(repo: string, exts: string[], token?: string): Promise<(Release | null)[]> {
+/** Never throws: callers fall back to the releases page when GitHub cannot be reached. */
+export async function latestRelease(repo: string, ext: string, token?: string): Promise<Release | null> {
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: {
@@ -36,9 +33,8 @@ export async function latestRelease(repo: string, exts: string[], token?: string
       },
       signal: AbortSignal.timeout(8000),
     });
-    const data = res.ok ? await res.json() : null;
-    return exts.map((ext) => parseRelease(data, repo, ext));
+    return res.ok ? parseRelease(await res.json(), repo, ext) : null;
   } catch {
-    return exts.map(() => null);
+    return null;
   }
 }
