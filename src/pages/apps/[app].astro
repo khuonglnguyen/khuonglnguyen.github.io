@@ -10,10 +10,11 @@ export async function getStaticPaths() {
   return products.map((product) => ({ params: { app: product.id }, props: { product } }));
 }
 const { product } = Astro.props;
-const { name, tagline, platform } = product.data;
+const { name, tagline, platform, also } = product.data;
+const platforms = also ? `${platform} and ${also.platform}` : platform;
 ---
 
-<Base title={`${name} for ${platform}, free app by Khuong L. Nguyen`} description={tagline}>
+<Base title={`${name} for ${platforms}, free app by Khuong L. Nguyen`} description={tagline}>
   <Header />
   <main id="main" class="app-page wrap">
     <a class="back" href="/#apps">← All apps</a>

@@ -77,6 +77,10 @@ nav { display: flex; gap: 24px; font-size: 16px; }
 dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin: 32px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
 dt { font-weight: 600; }
 dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.screens { grid-column: 1 / -1; display: grid; gap: clamp(32px, 5vw, 56px); }
+.screens figure { margin: 0; display: grid; gap: 14px; }
+.screens img { display: block; width: 100%; height: auto; }
+.screens figcaption { font-size: 14px; color: var(--muted); text-align: center; }
 .note { font-size: 14px; color: var(--muted); margin-top: 28px; }
 
 footer { background: #1f1e1b; color: #f5f3ec; padding-block: clamp(56px, 7vw, 88px) 32px; }

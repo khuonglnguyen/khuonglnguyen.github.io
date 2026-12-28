@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import Phone from './Phone.astro';
+import screen from '../content/products/movie-torrent-phone.png';
+---
+
+<Phone label="Movie Torrent's phone layout: search results for Blender open movies with posters, seeders and download buttons" caption="Phone layout with a sample list">
+  <Image src={screen} alt="" widths={[272, 544, screen.width]} sizes="272px" loading="eager" />
+</Phone>
+
+<style>
+  img { display: block; width: 100%; height: auto; }
+</style>

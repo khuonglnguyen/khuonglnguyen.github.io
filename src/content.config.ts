@@ -20,10 +20,15 @@ const products = defineCollection({
     /** Platforms that are planned but not released yet. */
     comingSoon: z.array(z.string()).default([]),
     requires: z.string(),
+    /** A second platform served by the same GitHub release. Until the release has the file, the button opens `source`. */
+    also: z.object({ platform: z.string(), asset: z.string(), requires: z.string(), source: z.url() }).optional(),
+    /** Real screenshots, shown under the description. */
+    screens: z.array(z.object({ image: image(), alt: z.string(), caption: z.string() })).default([]),
     order: z.number().default(0),
     features: z.array(z.object({ title: z.string(), text: z.string() })),
     note: z.string().optional(),
-  }).refine((p) => p.hosted !== Boolean(p.repo), 'Give either `repo` or `hosted: true`'),
+  }).refine((p) => p.hosted !== Boolean(p.repo), 'Give either `repo` or `hosted: true`')
+    .refine((p) => !p.also || p.repo, '`also` needs `repo`'),
 });
 
 export const collections = { products };

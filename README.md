@@ -12,6 +12,8 @@ npm run build     # static output in dist/
 
 Create `src/content/products/<id>.md`, using `voz-reader.md` as the example, and put its square icon next to it (`icon: ./<id>.svg`). The home page lists the icon and name; everything else is on the app's own page, `/apps/<id>/`. The version, date, size and download link come from the latest release of the GitHub repo named in `repo`. `platform` is what the download runs on, and `comingSoon` lists platforms that are planned. Release details are read at build time and refreshed in the visitor's browser, so a new app release needs no change here.
 
+If the same release also has a file for another platform, describe it under `also`. `screens` lists screenshots shown under the description. `movie-torrent.md` uses both.
+
 For an app whose repo is private, write `hosted: true` instead of `repo` and put its APK in `public/downloads/` as `<id>-1.2.3.apk`.
 
 To release a new version of such an app, replace the APK with the new one (keep only one per app) and push. The page and `/downloads/<id>.json` take the version and size from the file. Installed apps read that JSON to offer the update, so its address and fields must stay the same, and every APK must be signed with the same key.
