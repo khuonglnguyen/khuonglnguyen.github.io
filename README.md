@@ -16,7 +16,9 @@ If the app also has an Ubuntu package, describe it under `apt` (see below). `scr
 
 For an app whose repo is private, write `hosted: true` instead of `repo` and put its APK in `public/downloads/` as `<id>-1.2.3.apk`.
 
-To release a new version of such an app, replace the APK with the new one (keep only one per app) and push. The page and `/downloads/<id>.json` take the version and size from the file. Installed apps read that JSON to offer the update, so its address and fields must stay the same, and every APK must be signed with the same key.
+For an app that is not released yet, write `inDevelopment: true` instead of either. The page then says so and has no download button.
+
+To release a new version of an app with a hosted APK, replace the APK with the new one (keep only one per app) and push. The page and `/downloads/<id>.json` take the version and size from the file. Installed apps read that JSON to offer the update, so its address and fields must stay the same, and every APK must be signed with the same key.
 
 To give a product its own artwork, add a component and list it under `art` in `src/components/Product.astro`.
 

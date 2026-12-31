@@ -13,6 +13,8 @@ const products = defineCollection({
     repo: z.string().optional(),
     /** The download is `public/downloads/<id>-<version>.apk` in this repo, for apps whose own repo is private. */
     hosted: z.boolean().default(false),
+    /** Nothing to download yet: the page says so instead of offering a file. */
+    inDevelopment: z.boolean().default(false),
     /** File extension of the release asset to offer as the download. */
     asset: z.string().default('.apk'),
     /** What the download runs on, e.g. "Android". */
@@ -27,7 +29,7 @@ const products = defineCollection({
     order: z.number().default(0),
     features: z.array(z.object({ title: z.string(), text: z.string() })),
     note: z.string().optional(),
-  }).refine((p) => p.hosted !== Boolean(p.repo), 'Give either `repo` or `hosted: true`'),
+  }).refine((p) => [p.hosted, Boolean(p.repo), p.inDevelopment].filter(Boolean).length === 1, 'Give one of `repo`, `hosted: true` or `inDevelopment: true`'),
 });
 
 export const collections = { products };

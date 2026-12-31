@@ -11,11 +11,11 @@ interface Props {
   product: CollectionEntry<'products'>;
 }
 const { product } = Astro.props;
-const { name, tagline, icon, repo, asset, platform, comingSoon, requires, apt: ubuntu, screens, features, note } = product.data;
+const { name, tagline, icon, repo, hosted, inDevelopment, asset, platform, comingSoon, requires, apt: ubuntu, screens, features, note } = product.data;
 const { Content } = await render(product);
 const releases = repo && `https://github.com/${repo}/releases`;
 const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
-const apk = repo ? null : hostedApk(product.id);
+const apk = hosted ? hostedApk(product.id) : null;
 const href = apk ? `/downloads/${apk.file}` : (release?.url ?? `${releases}/latest`);
 const about = apk
   ? `Version ${apk.versionName}, ${(apk.size / 1e6).toFixed(1)} MB. `
@@ -40,18 +40,20 @@ const Art = art[product.id];
       </div>
     </div>
     <ul class="platforms" aria-label="Platforms">
-      <li class="ready">{platform} app</li>
+      <li class:list={{ ready: !inDevelopment }}>{platform} app{inDevelopment && ' in development'}</li>
       {ubuntu && <li class="ready">Ubuntu app</li>}
       {comingSoon.map((p) => <li>{p} coming soon</li>)}
     </ul>
     <div class="body"><Content /></div>
-    <div class="actions">
-      <a class="btn primary" data-download href={href}>Download for {platform}</a>
-      {ubuntu && <a class="btn" href="#ubuntu">Install on Ubuntu</a>}
-      {releases && <a class="btn" href={releases}>All releases</a>}
-    </div>
+    {!inDevelopment && (
+      <div class="actions">
+        <a class="btn primary" data-download href={href}>Download for {platform}</a>
+        {ubuntu && <a class="btn" href="#ubuntu">Install on Ubuntu</a>}
+        {releases && <a class="btn" href={releases}>All releases</a>}
+      </div>
+    )}
     <p class="meta">
-      <span data-release hidden={!about}>{about}</span>Requires {requires}{ubuntu && `, or ${ubuntu.requires}`}.
+      <span data-release hidden={!about}>{about}</span>{inDevelopment ? 'Will require' : 'Requires'} {requires}{ubuntu && `, or ${ubuntu.requires}`}.
     </p>
     <dl>
       {features.map((f) => (
