@@ -24,7 +24,9 @@ const products = defineCollection({
     requires: z.string(),
     /** Package name and requirements of the Ubuntu version in this site's APT repository, `public/apt`. */
     apt: z.object({ package: z.string(), requires: z.string() }).optional(),
-    /** Real screenshots, shown under the description. */
+    /** A portrait video next to the description: a file in public/, and the picture shown until it plays. */
+    clip: z.object({ file: z.string(), poster: image(), alt: z.string() }).optional(),
+    /** Real screenshots, shown under the description. Portrait ones stand side by side when all of them are. */
     screens: z.array(z.object({ image: image(), alt: z.string(), caption: z.string() })).default([]),
     order: z.number().default(0),
     features: z.array(z.object({ title: z.string(), text: z.string() })),

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import { hostedApk } from '../lib/apk';
 import { latestRelease } from '../lib/release';
@@ -11,7 +11,7 @@ interface Props {
   product: CollectionEntry<'products'>;
 }
 const { product } = Astro.props;
-const { name, tagline, icon, repo, hosted, inDevelopment, asset, platform, comingSoon, requires, apt: ubuntu, screens, features, note } = product.data;
+const { name, tagline, icon, repo, hosted, inDevelopment, asset, platform, comingSoon, requires, apt: ubuntu, clip, screens, features, note } = product.data;
 const { Content } = await render(product);
 const releases = repo && `https://github.com/${repo}/releases`;
 const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
@@ -27,10 +27,17 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/khuonglnguyen.asc] ${new URL('
 /** Artwork per product id. Products without an entry use the full width for text. */
 const art: Record<string, typeof VozPhone> = { 'voz-reader': VozPhone, anylearning: LearnPhone, 'movie-torrent': TorrentPhone };
 const Art = art[product.id];
+const poster = clip && (await getImage({ src: clip.poster, width: 720 }));
+const phones = screens.length > 0 && screens.every((s) => s.image.height > s.image.width);
 ---
 
-<article class:list={['product', { plain: !Art }]} data-repo={repo} data-asset={repo && asset}>
+<article class:list={['product', { plain: !Art && !clip }]} data-repo={repo} data-asset={repo && asset}>
   {Art && <div class="art"><Art /></div>}
+  {clip && (
+    <div class="clip">
+      <video src={clip.file} poster={poster!.src} width="720" height="1280" aria-label={clip.alt} controls muted loop playsinline preload="none"></video>
+    </div>
+  )}
   <div class="info">
     <div class="title">
       <img class="app-icon" src={icon.src} alt="" width="88" height="88" />
@@ -75,10 +82,10 @@ const Art = art[product.id];
     </section>
   )}
   {screens.length > 0 && (
-    <div class="screens">
+    <div class:list={['screens', { phones }]}>
       {screens.map((s) => (
         <figure>
-          <Image src={s.image} alt={s.alt} widths={[640, 1100, 1600, s.image.width]} sizes="(max-width: 1200px) 92vw, 1104px" />
+          <Image src={s.image} alt={s.alt} widths={phones ? [360, 540, 800, s.image.width] : [640, 1100, 1600, s.image.width]} sizes={phones ? "(max-width: 860px) 46vw, 260px" : "(max-width: 1200px) 92vw, 1104px"} />
           <figcaption>{s.caption}</figcaption>
         </figure>
       ))}
@@ -90,6 +97,20 @@ const Art = art[product.id];
   // The page is static, so ask GitHub for any release published since the last build.
   // On failure the link and version from build time stay as they are.
   import { latestRelease } from '../lib/release';
+
+  // Clips play by themselves, without sound, while they can be seen. Whoever pauses one or wants less motion is left alone.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('.clip video')) {
+      let ours = false;
+      let stopped = false;
+      video.addEventListener('pause', () => { stopped = !ours; ours = false; });
+      video.addEventListener('play', () => { stopped = false; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !stopped) video.play().catch(() => {});
+        else if (!e.isIntersecting && !video.paused) { ours = true; video.pause(); }
+      }, { threshold: 0.4 }).observe(video);
+    }
+  }
 
   for (const el of document.querySelectorAll<HTMLElement>('.product[data-repo]')) {
     latestRelease(el.dataset.repo!, el.dataset.asset!).then((r) => {
