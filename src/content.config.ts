@@ -24,6 +24,8 @@ const products = defineCollection({
     requires: z.string(),
     /** Package name and requirements of the Ubuntu version in this site's APT repository, `public/apt`. */
     apt: z.object({ package: z.string(), requires: z.string() }).optional(),
+    /** Requirements of the macOS version, which is `public/downloads/<id>-macos-<version>.dmg` in this repo. */
+    macos: z.object({ requires: z.string() }).optional(),
     /** A portrait video next to the description: a file in public/, and the picture shown until it plays. */
     clip: z.object({ file: z.string(), poster: image(), alt: z.string() }).optional(),
     /** Real screenshots, shown under the description. Portrait ones stand side by side when all of them are. */

@@ -5,6 +5,8 @@ icon: ./movie-torrent.svg
 repo: khuonglnguyen/torrent-rust
 platform: Android
 requires: Android 8.0 or later on a 64-bit ARM phone
+macos:
+  requires: macOS 13 or later
 apt:
   package: movie-torrent
   requires: Ubuntu 24.04 or later on a 64-bit PC
@@ -28,4 +30,4 @@ screens:
 note: Search results come from The Pirate Bay, which this app is not affiliated with. Only download content you have the right to download; copyright law varies by country. The interface is in Vietnamese. Screenshots show open movies by the Blender Foundation and Blender Studio.
 ---
 
-Movie Torrent is a native app for Ubuntu and Android that searches for films and downloads them without a separate torrent client. It is written in Rust, and [its source is on GitHub](https://github.com/khuonglnguyen/torrent-rust).
+Movie Torrent is a native app for macOS, Ubuntu and Android that searches for films and downloads them without a separate torrent client. It is written in Rust, and [its source is on GitHub](https://github.com/khuonglnguyen/torrent-rust).

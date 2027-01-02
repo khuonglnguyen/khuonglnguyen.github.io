@@ -20,6 +20,8 @@ For an app that is not released yet, write `inDevelopment: true` instead of eith
 
 To release a new version of an app with a hosted APK, replace the APK with the new one (keep only one per app) and push. The page and `/downloads/<id>.json` take the version and size from the file. Installed apps read that JSON to offer the update, so its address and fields must stay the same, and every APK must be signed with the same key.
 
+If the app also has a macOS version, put its disk image in `public/downloads/` as `<id>-macos-1.2.3.dmg` (keep only one per app) and describe it under `macos`, see `movie-torrent.md`.
+
 To give a product its own artwork, add a component and list it under `art` in `src/components/Product.astro`.
 
 ## APT repository

@@ -1,7 +1,7 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
-import { hostedApk } from '../lib/apk';
+import { hostedApk, hostedDmg } from '../lib/apk';
 import { latestRelease } from '../lib/release';
 import LearnPhone from './LearnPhone.astro';
 import TorrentPhone from './TorrentPhone.astro';
@@ -11,11 +11,13 @@ interface Props {
   product: CollectionEntry<'products'>;
 }
 const { product } = Astro.props;
-const { name, tagline, icon, repo, hosted, inDevelopment, asset, platform, comingSoon, requires, apt: ubuntu, clip, screens, features, note } = product.data;
+const { name, tagline, icon, repo, hosted, inDevelopment, asset, platform, comingSoon, requires, apt: ubuntu, macos, clip, screens, features, note } = product.data;
 const { Content } = await render(product);
 const releases = repo && `https://github.com/${repo}/releases`;
 const release = repo ? await latestRelease(repo, asset, process.env.GITHUB_TOKEN) : null;
 const apk = hosted ? hostedApk(product.id) : null;
+const dmg = macos && hostedDmg(product.id);
+const others = [ubuntu?.requires, macos?.requires].filter(Boolean).map((r) => `, or ${r}`).join('');
 const href = apk ? `/downloads/${apk.file}` : (release?.url ?? `${releases}/latest`);
 const about = apk
   ? `Version ${apk.versionName}, ${(apk.size / 1e6).toFixed(1)} MB. `
@@ -48,6 +50,7 @@ const phones = screens.length > 0 && screens.every((s) => s.image.height > s.ima
     </div>
     <ul class="platforms" aria-label="Platforms">
       <li class:list={{ ready: !inDevelopment }}>{platform} app{inDevelopment && ' in development'}</li>
+      {macos && <li class="ready">macOS app</li>}
       {ubuntu && <li class="ready">Ubuntu app</li>}
       {comingSoon.map((p) => <li>{p} coming soon</li>)}
     </ul>
@@ -55,12 +58,13 @@ const phones = screens.length > 0 && screens.every((s) => s.image.height > s.ima
     {!inDevelopment && (
       <div class="actions">
         <a class="btn primary" data-download href={href}>Download for {platform}</a>
+        {macos && <a class="btn" href="#macos">Install on macOS</a>}
         {ubuntu && <a class="btn" href="#ubuntu">Install on Ubuntu</a>}
         {releases && <a class="btn" href={releases}>All releases</a>}
       </div>
     )}
     <p class="meta">
-      <span data-release hidden={!about}>{about}</span>{inDevelopment ? 'Will require' : 'Requires'} {requires}{ubuntu && `, or ${ubuntu.requires}`}.
+      <span data-release hidden={!about}>{about}</span>{inDevelopment ? 'Will require' : 'Requires'} {requires}{others}.
     </p>
     <dl>
       {features.map((f) => (
@@ -72,8 +76,17 @@ const phones = screens.length > 0 && screens.every((s) => s.image.height > s.ima
     </dl>
     {note && <p class="note">{note}</p>}
   </div>
+  {dmg && (
+    <section class="install" id="macos">
+      <h2>Install on macOS</h2>
+      <p>Open the downloaded file and drag {name} to Applications. The same file works on Apple Silicon and Intel Macs.</p>
+      <div><a class="btn" href={`/downloads/${dmg.file}`}>Download for macOS</a></div>
+      <p class="meta">Version {dmg.version}, {(dmg.size / 1e6).toFixed(1)} MB. Requires {macos!.requires}.</p>
+      <p>The app is not notarized by Apple, so macOS blocks it the first time. After trying to open it, go to System Settings → Privacy &amp; Security and click Open Anyway.</p>
+    </section>
+  )}
   {ubuntu && (
-    <section class="ubuntu" id="ubuntu">
+    <section class="install" id="ubuntu">
       <h2>Install on Ubuntu</h2>
       <p>Add this site's APT repository once:</p>
       <pre><code>{addRepository}</code></pre>
