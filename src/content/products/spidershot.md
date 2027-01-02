@@ -9,8 +9,10 @@ order: 6
 features:
   - title: One thumb
     text: Swipe to shoot a web and fly along it. Whoever is in the way goes down in slow motion.
-  - title: 60 towers
-    text: Three acts with glass, lasers, spikes and barrels, ten kinds of foes and four bosses.
+  - title: 160 towers
+    text: Eight acts from the city roofs to the sewers and a power plant, ten kinds of foes, and a boss at the end of each act.
+  - title: Stronger every level
+    text: Foes have health and get tougher as you climb. Spend coins on attack, health, speed and critical hits to keep up.
   - title: A new tower every day
     text: The daily challenge pays more coins the longer your streak is.
   - title: Suits and upgrades
